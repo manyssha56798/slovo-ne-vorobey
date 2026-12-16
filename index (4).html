@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Слово не воробей — образовательный проект о языке публичных высказываний и репутации в цифровой среде.">
+<title>Слово не воробей — язык и репутация</title>
+<style>
+:root{
+ --paper:#f5f2eb;--ink:#171715;--muted:#77746d;--line:#d9d4ca;--red:#c9362b;
+ --red-soft:#f3e2dd;--dark:#20201e;--white:#fffefa;--green:#466a54;--shadow:0 18px 55px rgba(30,26,18,.08);
+ --serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}button{font:inherit;cursor:pointer}
+.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+.topline{border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.topline .wrap{display:flex;justify-content:space-between;padding:13px 0}
+header{position:sticky;top:0;z-index:20;background:rgba(245,242,235,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font:700 22px var(--serif);letter-spacing:-.04em;text-decoration:none}.logo span{color:var(--red)}
+.navlinks{display:flex;gap:24px;align-items:center}.navlinks a{font-size:12px;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:#55534d}
+.navlinks a:hover{color:var(--red)}.menu{display:none;border:1px solid var(--line);background:transparent;padding:8px 11px}
+.hero{padding:90px 0 78px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(201,54,43,.2);border-radius:50%;right:-100px;top:-160px;box-shadow:0 0 0 38px rgba(201,54,43,.025),0 0 0 78px rgba(201,54,43,.02)}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:bold}
+h1{font:400 clamp(58px,9vw,112px)/.91 var(--serif);letter-spacing:-.065em;max-width:900px;margin:25px 0 28px}
+h1 em{font-weight:400;color:var(--red)}
+.hero-bottom{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:end}
+.lead{font:22px/1.4 var(--serif);max-width:590px;margin:0}
+.hero-note{border-left:2px solid var(--red);padding:3px 0 3px 18px;color:#625f58;font-size:14px;max-width:390px}
+.hero-mark{font:italic 16px var(--serif);color:var(--red);margin-top:42px}
+.section{padding:84px 0;border-bottom:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:180px 1fr;gap:30px;margin-bottom:42px}
+.section-no{font-size:11px;letter-spacing:.16em;color:var(--red);text-transform:uppercase;padding-top:9px}
+h2{font:400 clamp(38px,5vw,62px)/1 var(--serif);letter-spacing:-.045em;margin:0}
+.section-intro{font-size:16px;color:#656159;max-width:660px;margin:16px 0 0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--white);border:1px solid var(--line);padding:28px;position:relative;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card-top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:25px}
+.tag{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--red);border:1px solid #e6b9b1;padding:6px 9px}
+.card-index{font:italic 16px var(--serif);color:#aaa49a}
+h3{font:400 29px/1.08 var(--serif);letter-spacing:-.025em;margin:0 0 12px}
+.card p{font-size:14px;color:#615e57;margin:0 0 18px}
+.card-meta{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.details{border-top:1px solid var(--line);margin-top:20px;padding-top:17px}
+.details summary{cursor:pointer;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--red);list-style:none}
+.details summary::-webkit-details-marker{display:none}.details summary:after{content:"＋";float:right;font-size:16px}
+.details[open] summary:after{content:"−"}
+.details-content{padding-top:17px;font-size:13px;color:#55524c}
+.details-content ul{padding-left:18px}.details-content li{margin:7px 0}
+.quote{background:var(--dark);color:var(--white);padding:45px 48px;margin:44px 0 0;position:relative}
+.quote:before{content:"“";font:100px/.6 var(--serif);color:var(--red);position:absolute;top:40px;left:22px}
+.quote blockquote{font:clamp(25px,4vw,42px)/1.15 var(--serif);margin:0 0 20px 35px;max-width:800px}
+.quote small{display:block;margin-left:35px;color:#b9b4aa;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+.lab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lab-card{padding:24px;border:1px solid var(--line);background:rgba(255,254,250,.55);min-height:190px}
+.lab-card .num{font:italic 22px var(--serif);color:var(--red);margin-bottom:24px}
+.lab-card h3{font-size:24px}
+.lab-card p{font-size:13px;color:#656159}
+.interactive{background:#eae5db;padding:35px;border:1px solid #d6d0c4}
+.interactive h3{font-size:32px}
+.interactive .sub{font-size:13px;color:#68645c;margin-top:-5px}
+.word-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.word-btn,.choice{border:1px solid #c9c2b6;background:var(--white);padding:10px 14px;border-radius:2px;color:var(--ink);text-align:left}
+.word-btn.active,.choice.active{border-color:var(--red);background:var(--red-soft);color:#8f241d}
+.explain{background:var(--white);border-left:3px solid var(--red);padding:18px 20px;min-height:105px}
+.explain strong{display:block;font:22px var(--serif);margin-bottom:7px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.choice-list{display:grid;gap:9px;margin:20px 0}
+.choice{width:100%;font-size:14px}
+.choice:hover,.word-btn:hover{border-color:var(--red)}
+.result{margin-top:16px;padding:17px;background:var(--white);border:1px solid var(--line);font-size:14px;display:none}
+.result.show{display:block}
+.result.good{border-left:3px solid var(--green)}.result.warn{border-left:3px solid var(--red)}
+.action{background:var(--red);border:1px solid var(--red);color:white;padding:12px 18px;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.action:hover{background:#a82d24}
+.secondary{background:transparent;color:var(--ink);border:1px solid var(--line);padding:11px 16px;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.exercise{background:var(--white);border:1px solid var(--line);padding:28px}
+.exercise + .exercise{margin-top:18px}
+.exercise h3{font-size:25px}
+.field-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px}
+select,textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fffefa;color:var(--ink);font:14px var(--sans)}
+textarea{min-height:90px;resize:vertical}
+.footer{background:var(--dark);color:var(--white);padding:65px 0 35px}
+.footer-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:50px}
+.footer h2{font-size:clamp(38px,5vw,60px);max-width:620px}
+.footer p{color:#bcb7ad;font-size:13px;max-width:530px}
+.authors{border-top:1px solid #494741;margin-top:55px;padding-top:22px;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:#c5c0b6}
+.author-names{font:22px var(--serif);color:white}
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.source{border-bottom:1px solid var(--line);padding:15px 0;font-size:13px}
+.source a{color:var(--red);font-size:12px;display:inline-block;margin-top:7px}
+.disclaimer{font-size:11px;color:var(--muted);margin-top:25px;max-width:780px}
+@media(max-width:760px){
+ .wrap{width:min(100% - 30px,600px)}.topline .wrap{font-size:9px}.nav{height:62px}.menu{display:block}
+ .navlinks{display:none;position:absolute;top:62px;left:0;right:0;background:var(--paper);padding:18px 22px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+ .navlinks.open{display:flex}.hero{padding:65px 0 55px}.hero-bottom,.section-head,.footer-grid,.two-col{grid-template-columns:1fr;gap:20px}
+ h1{font-size:clamp(55px,17vw,86px)}.lead{font-size:19px}.section{padding:60px 0}.section-head{margin-bottom:30px}
+ .cards,.lab-grid,.sources{grid-template-columns:1fr}.card{padding:22px}.quote{padding:35px 22px}.quote:before{left:8px}.quote blockquote,.quote small{margin-left:28px}
+ .interactive{padding:22px}.authors{flex-direction:column}.footer{padding:50px 0 28px}
+}
+</style>
+</head>
+<body>
+<div class="topline"><div class="wrap"><span>Образовательный медиапроект</span><span>Язык · публичность · репутация</span></div></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top">слово не <span>воробей</span></a>
+  <button class="menu" id="menuBtn" aria-label="Открыть меню">Меню ☰</button>
+  <nav class="navlinks" id="navlinks">
+   <a href="#cases">Кейсы</a><a href="#lab">Лаборатория</a><a href="#practice">Практика</a><a href="#sources">Источники</a>
+  </nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="kicker">Исследуем язык публичной коммуникации</div>
+  <h1>Слово не<br><em>воробей.</em></h1>
+  <div class="hero-bottom">
+   <p class="lead">Как слова, интонации и формулировки влияют на то, каким мы видим человека или организацию?</p>
+   <div class="hero-note">Публичная фраза может стать частью репутации. Но прежде чем оценивать её последствия, важно понять, как она устроена и в каком контексте прозвучала.</div>
+  </div>
+  <div class="hero-mark">Не только что сказано. Важно, как именно.</div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="section-no">01 / Идея проекта</div>
+   <div><h2>Речь оставляет след</h2><p class="section-intro">Мы изучаем языковые особенности публичных высказываний и то, как они влияют на восприятие автора в цифровой среде. Разбираем конкретные слова, конструкции и речевые стратегии — без попытки свести каждую историю к скандалу.</p></div>
+  </div>
+  <div class="quote"><blockquote>Одна фраза может выйти за пределы разговора — и начать жить собственной жизнью.</blockquote><small>Главный вопрос проекта</small></div>
+ </div>
+</section>
+
+<section class="section" id="cases">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="section-no">02 / Речь в контексте</div>
+   <div><h2>Галерея кейсов</h2><p class="section-intro">Реальные публичные высказывания и речевые практики. В каждом кейсе мы отделяем буквальный смысл от контекста и возможного восприятия аудитории.</p></div>
+  </div>
+  <div class="cards">
+   <article class="card">
+    <div class="card-top"><span class="tag">Публичное высказывание</span><span class="card-index">01</span></div>
+    <div class="card-meta">Дмитрий Медведев · Феодосия · 2016</div>
+    <h3>«Денег нет, но вы держитесь»</h3>
+    <p>Во время встречи с жителями Феодосии прозвучал ответ на жалобу о размере пенсии. Позднее короткая часть реплики стала широко известной и превратилась в мем.</p>
+    <details class="details"><summary>Лингвистический разбор</summary><div class="details-content">
+      <ul><li><b>Противопоставление:</b> союз «но» соединяет сообщение об отсутствии денег с пожеланием держаться.</li><li><b>Речевой акт:</b> «держитесь» — форма побуждения, которая в данном контексте может восприниматься как совет или пожелание.</li><li><b>Прагматика:</b> собеседница ожидает ответа о материальной помощи, а реплика завершается общим пожеланием.</li><li><b>Цифровое распространение:</b> сокращённая цитата теряет часть исходного контекста и становится самостоятельной формулой.</li></ul>
+      <p><b>Репутационный ракурс:</b> фраза закрепилась в массовой коммуникации как узнаваемая характеристика публичного образа политика. Это не означает, что одна реплика целиком определила его репутацию.</p>
+      <p><a href="https://www.youtube.com/results?search_query=Дмитрий+Медведев+Феодосия+денег+нет+но+вы+держитесь+2016" target="_blank" rel="noopener">Найти видеозапись встречи ↗</a></p>
+    </div></details>
+   </article>
+   <article class="card">
+    <div class="card-top"><span class="tag">Цитата и медиапамять</span><span class="card-index">02</span></div>
+    <div class="card-meta">Борис Ельцин · 31 декабря 1999</div>
+    <h3>«Я устал, я ухожу»</h3>
+    <p>Фраза широко известна как слова Ельцина из новогоднего обращения. Однако в оригинальной записи звучит другая формулировка: «Я ухожу. Я сделал всё, что мог».</p>
+    <details class="details"><summary>Лингвистический разбор</summary><div class="details-content">
+      <ul><li><b>Сокращение:</b> сложное обращение сводится к короткой эмоциональной формуле.</li><li><b>Добавление:</b> слово «устал» приписывает говорящему конкретное состояние, которого нет в оригинальной реплике.</li><li><b>Ритм:</b> две короткие части легко запомнить и воспроизвести.</li><li><b>Атрибуция:</b> повторение неточной цитаты постепенно закрепляет её в коллективной памяти.</li></ul>
+      <p><b>Репутационный ракурс:</b> публичный образ может формироваться не только исходными словами человека, но и тем, как их пересказывают и цитируют.</p>
+      <p><a href="https://provereno.media/blog/2021/02/01/govoril-li-eltsin-ya-ustal-ya-uxozhu/" target="_blank" rel="noopener">Проверка цитаты ↗</a> · <a href="https://www.youtube.com/results?search_query=новогоднее+обращение+Ельцина+31+декабря+1999" target="_blank" rel="noopener">Оригинальная запись ↗</a></p>
+    </div></details>
+   </article>
+   <article class="card">
+    <div class="card-top"><span class="tag">Корпоративная коммуникация</span><span class="card-index">03</span></div>
+    <div class="card-meta">Публичные ответы банков · исследовательский материал</div>
+    <h3>Как компания просит прощения?</h3>
+    <p>Публичные ответы организаций позволяют увидеть, как язык помогает выразить сожаление, объяснить ситуацию и восстановить отношения с клиентом.</p>
+    <details class="details"><summary>Лингвистический разбор</summary><div class="details-content">
+      <ul><li><b>Речевой акт:</b> извинение может сопровождаться объяснением, благодарностью и обещанием исправить ситуацию.</li><li><b>Субъект действия:</b> «мы допустили ошибку» прямо называет организацию; «возникли сложности» не указывает, кто отвечает за проблему.</li><li><b>Оценочная лексика:</b> «неудобства», «ситуация», «ошибка» по-разному описывают масштаб проблемы.</li><li><b>Стратегия доверия:</b> конкретное обещание исправить ошибку отличается от общего сожаления.</li></ul>
+      <p><b>Научная основа:</b> исследование Татьяны Копусь (2025) анализирует 263 публичных извинения представителей 50 российских банков.</p>
+      <p><a href="https://philology-journal.ru/article/phil20250346/fulltext" target="_blank" rel="noopener">Читать исследование ↗</a></p>
+    </div></details>
+   </article>
+   <article class="card">
+    <div class="card-top"><span class="tag">Кризисная коммуникация</span><span class="card-index">04</span></div>
+    <div class="card-meta">Официальные заявления организаций</div>
+    <h3>Кто совершил ошибку?</h3>
+    <p>В кризисных сообщениях компании нередко используют безличные и пассивные конструкции. Они позволяют описать событие, не называя действующее лицо.</p>
+    <details class="details"><summary>Лингвистический разбор</summary><div class="details-content">
+      <ul><li><b>Безличность:</b> «возникли технические сложности» — внимание переносится на событие, а не на его источник.</li><li><b>Пассивная конструкция:</b> «были допущены ошибки» — действие названо, но исполнитель не указан.</li><li><b>Эвфемизация:</b> мягкая формулировка может уменьшать эмоциональную остроту проблемы.</li><li><b>Модальность:</b> «ситуация находится на контроле» сообщает о намерении управлять проблемой, но не обязательно объясняет, что уже сделано.</li></ul>
+      <p><b>Важно:</b> примеры фраз в этом блоке учебные, а не дословные цитаты конкретной компании. Для анализа реального заявления необходимо указывать первоисточник и дату.</p>
+      <p><a href="https://sci.ru/articles/54561" target="_blank" rel="noopener">Материал о речевых приёмах снятия ответственности ↗</a></p>
+    </div></details>
+   </article>
+   <article class="card">
+    <div class="card-top"><span class="tag">Корпоративная коммуникация</span><span class="card-index">05</span></div>
+    <div class="card-meta">Фёдор Овчинников · Dodo Pizza · 27 февраля 2020</div>
+    <h3>Как компания признаёт ошибку</h3>
+    <p>В публикации об опционной программе Dodo Pizza Фёдор Овчинников публично пересматривает своё решение, которое затронуло бывших сотрудников компании.</p>
+    <div class="quote" style="margin:20px 0;padding:25px 24px"><blockquote style="font-size:20px;margin-left:18px">«Это решение было ошибкой. Официально заявляю, что мы не будем никак препятствовать продаже акций бывшими сотрудниками».</blockquote><small style="margin-left:18px">Фёдор Овчинников, публикация «Полемика вокруг опционной программы „Додо“», 27.02.2020</small></div>
+    <details class="details"><summary>Лингвистический разбор</summary><div class="details-content">
+      <ul><li><b>Прямое признание:</b> конструкция «это решение было ошибкой» содержит недвусмысленную отрицательную оценку собственного поступка.</li><li><b>Первое лицо:</b> «я действительно заявил», «я пришёл к выводу» — автор не скрывает свою роль за безличной формулировкой.</li><li><b>Речевой акт обязательства:</b> «официально заявляю, что мы не будем…» не просто выражает сожаление, а формулирует конкретное обещание.</li><li><b>Переход от оценки к действию:</b> за признанием следует сообщение о том, что компания собирается делать дальше.</li></ul>
+      <p><b>Репутационный ракурс:</b> открытое признание ошибки и конкретное обязательство могут поддерживать доверие. Само по себе заявление, однако, не доказывает, как именно его оценили все сотрудники или клиенты.</p>
+      <p><a href="https://sila-uma.ru/stories/team-motivation" target="_blank" rel="noopener">Оригинальная публикация Фёдора Овчинникова ↗</a></p>
+    </div></details>
+    <div class="details" style="border-top:1px solid var(--line);margin-top:20px;padding-top:17px">
+      <div class="field-label">Мини-интерактив · проверь себя</div>
+      <p style="font-size:13px;color:#55524c">Какая часть фразы превращает признание в конкретное обязательство?</p>
+      <div class="choice-list" id="dodoChoices">
+       <button class="choice" data-id="a">«Это решение было ошибкой».</button>
+       <button class="choice" data-id="b">«Официально заявляю, что мы не будем никак препятствовать продаже акций».</button>
+       <button class="choice" data-id="c">«Я пришёл к выводу».</button>
+      </div>
+      <button class="action" id="dodoCheck">Проверить ответ</button>
+      <div class="result" id="dodoResult" aria-live="polite"></div>
+    </div>
+   </article>
+   <article class="card">
+    <div class="card-top"><span class="tag">Язык бренда</span><span class="card-index">06</span></div>
+    <div class="card-meta">Ozon · официальное руководство по стилю коммуникации</div>
+    <h3>Как извиняться без канцелярита</h3>
+    <p>В открытом руководстве по голосу бренда Ozon компания объясняет, как строить ответы клиентам в конфликтных ситуациях, и прямо сравнивает формальные и более человеческие формулировки.</p>
+    <div class="quote" style="margin:20px 0;padding:25px 24px"><blockquote style="font-size:20px;margin-left:18px">«Приносим извинения за доставленные неудобства» → «Простите, что подвели».</blockquote><small style="margin-left:18px">Примеры из официального руководства Ozon Brand Lab</small></div>
+    <details class="details"><summary>Лингвистический разбор</summary><div class="details-content">
+      <ul><li><b>Канцелярская формула:</b> «приносим извинения» звучит официально и отстранённо; существительное «неудобства» обобщает переживание клиента.</li><li><b>Прямое обращение:</b> «простите» — короткая форма извинения, которая звучит ближе к обычной речи.</li><li><b>Признание ответственности:</b> глагол «подвели» называет действие компании и подразумевает, что ожидания клиента не оправдались.</li><li><b>Прагматика:</b> руководство предлагает не ограничиваться извинением, а признать проблему и предложить решение.</li></ul>
+      <p><b>Репутационный ракурс:</b> единый тон общения помогает бренду звучать последовательно. Важно, чтобы выбранная формулировка совпадала с реальными действиями службы поддержки.</p>
+      <p><a href="https://brandlab.ozon.ru/ru/sth/izvineniya-6899e6ab" target="_blank" rel="noopener">Официальное руководство Ozon: «Извинения» ↗</a> · <a href="https://brandlab.ozon.ru/ru/sth/konfliktnye-situatsii-09b90eb1" target="_blank" rel="noopener">«Конфликтные ситуации» ↗</a></p>
+    </div></details>
+    <div class="details" style="border-top:1px solid var(--line);margin-top:20px;padding-top:17px">
+      <div class="field-label">Мини-интерактив · проверь себя</div>
+      <p style="font-size:13px;color:#55524c">Какое языковое отличие есть у формулировки «Простите, что подвели»?</p>
+      <div class="choice-list" id="ozonChoices">
+       <button class="choice" data-id="a">Она использует безличную конструкцию и скрывает автора действия.</button>
+       <button class="choice" data-id="b">Она прямо обращается к клиенту и называет действие, за которое компания извиняется.</button>
+       <button class="choice" data-id="c">Она полностью исключает извинение и предлагает только инструкцию.</button>
+      </div>
+      <button class="action" id="ozonCheck">Проверить ответ</button>
+      <div class="result" id="ozonResult" aria-live="polite"></div>
+    </div>
+   </article>
+
+  </div>
+  <p class="disclaimer">Методологическая оговорка: кейсы показывают возможные механизмы влияния речи на публичное восприятие. Мы не утверждаем, что отдельная фраза единолично сформировала репутацию человека или организации.</p>
+ </div>
+</section>
+
+<section class="section" id="lab">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="section-no">03 / Лингвистическая лаборатория</div>
+   <div><h2>Как устроена фраза</h2><p class="section-intro">Здесь разбираем инструменты языка, которые помогают понять, почему одно высказывание звучит нейтрально, а другое — резко, уклончиво или эмоционально.</p></div>
+  </div>
+  <div class="lab-grid">
+   <div class="lab-card"><div class="num">01</div><h3>Оценочная лексика</h3><p>Слова, которые передают одобрение, критику, отношение или эмоциональную окраску.</p></div>
+   <div class="lab-card"><div class="num">02</div><h3>Синтаксис</h3><p>Порядок слов, длина предложения, повтор, противопоставление и их роль в восприятии.</p></div>
+   <div class="lab-card"><div class="num">03</div><h3>Метафоры</h3><p>Образные выражения, через которые говорящий предлагает аудитории определённый способ увидеть событие.</p></div>
+   <div class="lab-card"><div class="num">04</div><h3>Прагматика</h3><p>Что сказано буквально, что подразумевается и как смысл зависит от ситуации общения.</p></div>
+   <div class="lab-card"><div class="num">05</div><h3>Речевые акты</h3><p>Просьба, обещание, отказ, приказ, обвинение или извинение — действие, которое совершается словами.</p></div>
+   <div class="lab-card"><div class="num">06</div><h3>Цитирование</h3><p>Как сокращение, пересказ и потеря контекста меняют публичное значение высказывания.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="practice">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="section-no">04 / Скажи иначе</div>
+   <div><h2>Попробуй сам</h2><p class="section-intro">Интерактивные задания помогают увидеть языковые механизмы в действии. Все предложения в упражнениях ниже — учебные примеры, а не реальные цитаты.</p></div>
+  </div>
+
+  <div class="interactive">
+   <div class="kicker">Интерактив 01</div>
+   <h3>Анатомия высказывания</h3>
+   <p class="sub">Выбери слово и посмотри, какую роль оно играет в предложении.</p>
+   <div style="font:30px/1.3 Georgia,serif;margin-top:24px">«Вы <span style="color:#c9362b">всегда</span> <span style="color:#c9362b">всё</span> делаете <span style="color:#c9362b">неправильно</span>».</div>
+   <div class="word-buttons" id="wordButtons">
+    <button class="word-btn active" data-word="always">всегда</button><button class="word-btn" data-word="all">всё</button><button class="word-btn" data-word="wrong">неправильно</button>
+   </div>
+   <div class="explain" id="wordExplain"><strong>Обобщение и категоричность</strong>«Всегда» распространяет оценку на все случаи без исключения. Такая формулировка не оставляет места для уточнений и исключений.</div>
+  </div>
+
+  <div class="two-col" style="margin-top:22px">
+   <div class="exercise">
+    <div class="kicker">Интерактив 02</div><h3>Редактор репутации</h3>
+    <p class="sub">Ситуация: сотрудник допустил ошибку в отчёте. Какая формулировка поможет решить проблему?</p>
+    <div class="choice-list" id="editorChoices">
+     <button class="choice" data-id="a">«Вы опять всё испортили».</button>
+     <button class="choice" data-id="b">«В отчёте есть ошибки. Давайте проверим цифры и исправим их».</button>
+     <button class="choice" data-id="c">«Вы вообще умеете работать?»</button>
+    </div>
+    <button class="action" id="editorCheck">Проверить выбор</button>
+    <div class="result" id="editorResult" aria-live="polite"></div>
+   </div>
+   <div class="exercise">
+    <div class="kicker">Интерактив 03</div><h3>Извинение или уход от ответа?</h3>
+    <p class="sub">Какая формулировка прямо признаёт ответственность организации?</p>
+    <div class="choice-list" id="apologyChoices">
+     <button class="choice" data-id="a">«Сожалеем, что у вас сложилось такое впечатление».</button>
+     <button class="choice" data-id="b">«Мы допустили ошибку при обработке вашего обращения».</button>
+     <button class="choice" data-id="c">«В связи с техническими обстоятельствами возникла задержка».</button>
+    </div>
+    <button class="action" id="apologyCheck">Проверить выбор</button>
+    <div class="result" id="apologyResult" aria-live="polite"></div>
+   </div>
+  </div>
+
+  <div class="exercise" style="margin-top:22px">
+   <div class="kicker">Интерактив 04</div><h3>Одна фраза — три заголовка</h3>
+   <p class="sub">Одна и та же ситуация может звучать по-разному в зависимости от заголовка. Выбери вариант, который наиболее нейтрально передаёт событие.</p>
+   <p style="font:22px Georgia,serif">Компания временно приостановила работу сервиса из-за технической ошибки.</p>
+   <div class="choice-list" id="headlineChoices">
+    <button class="choice" data-id="a">«Компания снова подвела пользователей»</button>
+    <button class="choice" data-id="b">«Сервис компании временно приостановил работу»</button>
+    <button class="choice" data-id="c">«Провал цифровой платформы: клиенты остались без сервиса»</button>
+   </div>
+   <button class="action" id="headlineCheck">Проверить выбор</button>
+   <div class="result" id="headlineResult" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="sources">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="section-no">05 / Научная основа</div>
+   <div><h2>Источники и материалы</h2><p class="section-intro">Проект опирается на научные исследования и первичные материалы. Ссылки помогают проверить контекст и самостоятельно изучить тему глубже.</p></div>
+  </div>
+  <div class="sources">
+   <div class="source"><b>Копусь Т. (2025).</b> Публичные извинения представителей российских банков.<br><a href="https://philology-journal.ru/article/phil20250346/fulltext" target="_blank" rel="noopener">Открыть научную статью ↗</a></div>
+   <div class="source"><b>Тарасов Д. (2025).</b> Речевые приёмы снятия ответственности в кризисной коммуникации.<br><a href="https://sci.ru/articles/54561" target="_blank" rel="noopener">Открыть материал ↗</a></div>
+   <div class="source"><b>Новогоднее обращение Бориса Ельцина, 31 декабря 1999 года.</b><br><a href="https://www.youtube.com/results?search_query=новогоднее+обращение+Ельцина+31+декабря+1999" target="_blank" rel="noopener">Найти оригинальную запись ↗</a></div>
+   <div class="source"><b>Проверено.Медиа.</b> Проверка фразы «Я устал, я ухожу».<br><a href="https://provereno.media/blog/2021/02/01/govoril-li-eltsin-ya-ustal-ya-uxozhu/" target="_blank" rel="noopener">Открыть фактчек ↗</a></div>
+   <div class="source"><b>Встреча Дмитрия Медведева с жителями Феодосии, 2016 год.</b><br><a href="https://www.youtube.com/results?search_query=Дмитрий+Медведев+Феодосия+денег+нет+но+вы+держитесь+2016" target="_blank" rel="noopener">Найти видеозапись ↗</a></div>
+   <div class="source"><b>Материалы о языке, репутации и цифровой коммуникации.</b><br><a href="https://academic.oup.com/edited-volume/34260/chapter-abstract/290461793" target="_blank" rel="noopener">Oxford Handbook: Gossip, Reputation, and Language ↗</a></div>
+   <div class="source"><b>Овчинников Ф. (2020).</b> «Полемика вокруг опционной программы „Додо“», 27 февраля 2020 года.<br><a href="https://sila-uma.ru/stories/team-motivation" target="_blank" rel="noopener">Оригинальная публикация ↗</a></div>
+   <div class="source"><b>Ozon Brand Lab.</b> Руководство по стилю коммуникации: разделы «Извинения» и «Конфликтные ситуации».<br><a href="https://brandlab.ozon.ru/ru/sth/izvineniya-6899e6ab" target="_blank" rel="noopener">Раздел «Извинения» ↗</a> · <a href="https://brandlab.ozon.ru/ru/sth/konfliktnye-situatsii-09b90eb1" target="_blank" rel="noopener">Раздел «Конфликтные ситуации» ↗</a></div>
+  </div>
+  <p class="disclaimer">Учебные примеры на сайте специально созданы для демонстрации языковых явлений.</p>
+ </div>
+</section>
+</main>
+<footer class="footer">
+ <div class="wrap">
+  <div class="footer-grid">
+   <div><div class="kicker">Слово не воробей</div><h2>У каждого слова есть контекст. У каждой фразы — последствия.</h2></div>
+   <div><p>Образовательный проект о том, как языковые особенности публичных высказываний влияют на восприятие человека и организации в цифровой среде.</p><p>Учимся замечать речевые приёмы, проверять цитаты и точнее формулировать собственные мысли.</p></div>
+  </div>
+  <div class="authors"><div><div class="kicker">Авторы проекта</div><div class="author-names">Шаболтаева Мария<br>Габдуллина Полина</div></div><div>Образовательный медиапроект<br>© 2026</div></div>
+ </div>
+</footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'), nav=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+const wordData={
+ always:{title:'Обобщение и категоричность',text:'«Всегда» распространяет оценку на все случаи без исключения. Такая формулировка не оставляет места для уточнений и исключений.'},
+ all:{title:'Обобщение объекта оценки',text:'«Всё» превращает отдельные ошибки в общую оценку всей работы. Вместо конкретной проблемы критикуется результат целиком.'},
+ wrong:{title:'Оценочная лексика',text:'«Неправильно» содержит отрицательную оценку, но не объясняет, что именно сделано не так. Адресату трудно понять, как исправить ситуацию.'}
+};
+document.querySelectorAll('.word-btn').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.word-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const d=wordData[btn.dataset.word];document.getElementById('wordExplain').innerHTML='<strong>'+d.title+'</strong>'+d.text;
+}));
+function setupQuiz(groupId,checkId,resultId,correct,explanations){
+ let selected=null;const group=document.getElementById(groupId),result=document.getElementById(resultId);
+ group.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{
+  group.querySelectorAll('.choice').forEach(b=>b.classList.remove('active'));btn.classList.add('active');selected=btn.dataset.id;result.className='result';result.textContent='';
+ }));
+ document.getElementById(checkId).addEventListener('click',()=>{
+  if(!selected){result.className='result show warn';result.textContent='Сначала выберите вариант ответа.';return;}
+  result.className='result show '+(selected===correct?'good':'warn');
+  result.textContent=(selected===correct?'Верно. ':'Попробуйте ещё раз. ')+explanations[selected];
+ });
+}
+setupQuiz('editorChoices','editorCheck','editorResult','b',{
+ a:'Обобщение «опять всё» переносит оценку на человека и всю его работу. Конкретная ошибка остаётся неназванной.',
+ b:'Фраза описывает конкретную проблему и предлагает совместное действие. Она помогает перейти от обвинения к решению.',
+ c:'Риторический вопрос содержит имплицитное обвинение и оценивает способности человека, а не конкретный результат.'
+});
+setupQuiz('apologyChoices','apologyCheck','apologyResult','b',{
+ a:'Сожаление направлено на впечатление клиента. Организация не называет ошибку и не признаёт ответственность.',
+ b:'Организация прямо называет себя субъектом действия и признаёт допущенную ошибку.',
+ c:'Безличная конструкция сообщает о задержке, но не называет того, кто отвечает за неё.'
+});
+setupQuiz('headlineChoices','headlineCheck','headlineResult','b',{
+ a:'Слово «подвела» содержит оценку и обобщает событие.',
+ b:'Формулировка сообщает о событии без эмоциональной оценки и дополнительных выводов.',
+ c:'Слова «провал» и «остались без» усиливают негативное впечатление и драматизируют событие.'
+});
+setupQuiz('dodoChoices','dodoCheck','dodoResult','b',{
+ a:'Эта часть прямо признаёт ошибку, но сама по себе ещё не сообщает, что будет сделано дальше.',
+ b:'Верно. Формула «официально заявляю» вводит публичное обязательство, а далее названы конкретные действия, которых компания не будет совершать.',
+ c:'Фраза сообщает о ходе размышления, но не содержит обещания.'
+});
+setupQuiz('ozonChoices','ozonCheck','ozonResult','b',{
+ a:'Здесь, наоборот, есть прямое обращение к адресату и глагол, называющий действие компании.',
+ b:'Верно. «Простите» обращено к клиенту, а «подвели» прямо обозначает действие, за которое компания берёт ответственность.',
+ c:'Фраза содержит прямое извинение; руководство отдельно рекомендует затем предложить решение.'
+});
+</script>
+</body>
+</html>
